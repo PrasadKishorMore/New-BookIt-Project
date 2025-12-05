@@ -1,0 +1,240 @@
+
+ <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-calendar-check"></i>
+                <h1>BookIt</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/home">Home</a></li>
+                    <li><a href="/event-list">Events</a></li>
+                    <li><a href="/movies">Movies</a></li>
+                    <li><a href="/hotel-list">Hotels</a></li>
+                    <li><a href="/books">Books</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="/login">log-out</a>
+                <a href="/register">register</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Book Everything in One Place</h2>
+                <p>Discover events, movies, hotels, books and more with our all-in-one booking platform</p>
+                <div class="search-bar">
+                    <input type="text" placeholder="What are you looking for?">
+                    <button>Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Browse Categories</h2>
+                <p>Find exactly what you're looking for in our diverse categories</p>
+            </div>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="category-content">
+                        <h3><a href="/home">Home</a></h3>
+                        <p>Concerts, Conferences, Sports and more</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1489599851395-36c47be5c0d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="category-content">
+                        <h3><a href="/movies">Movies</a></h3>
+                        <p>Latest blockbusters and timeless classics</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="category-content">
+                        <h3><a href="/hotels">Hotels</a></h3>
+                        <p>Luxury resorts, budget stays and everything between</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="category-content">
+                          <h3><a href="/books">Books</a></h3>
+                        <p>Best sellers, textbooks, and rare finds</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="featured">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured</h2>
+                <p>Handpicked selections just for you</p>
+            </div>
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('/events')">Events</div>
+                <div class="tab" onclick="switchTab('/movies')">Movies</div>
+                <div class="tab" onclick="switchTab('/hotels')">Hotels</div>
+                <div class="tab" onclick="switchTab('/books')">Books</div>
+            </div>
+            
+            <div class="tab-content active" id="events-tab">
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="card-content">
+                            <h3>Summer Music Festival</h3>
+                            <p>Join us for the biggest music festival of the year with top artists from around the world.</p>
+                            <div class="card-meta">
+                                <span class="price">$99.00</span>
+                                <span class="rating">★★★★★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="card-content">
+                            <h3>Tech Conference 2023</h3>
+                            <p>Learn from industry leaders about the latest trends in technology and innovation.</p>
+                            <div class="card-meta">
+                                <span class="price">$149.00</span>
+                                <span class="rating">★★★★☆</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="card-content">
+                            <h3>Food & Wine Expo</h3>
+                            <p>Experience culinary delights from top chefs and sample wines from renowned vineyards.</p>
+                            <div class="card-meta">
+                                <span class="price">$75.00</span>
+                                <span class="rating">★★★★★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="movies-tab">
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="card-content">
+                            <h3>Action Adventure</h3>
+                            <p>Thrilling action sequences and breathtaking adventures in this blockbuster hit.</p>
+                            <div class="card-meta">
+                                <span class="price">$12.99</span>
+                                <span class="rating">★★★★☆</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1489599851395-36c47be5c0d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="card-content">
+                            <h3>Drama Series</h3>
+                            <p>A compelling story of love, loss, and redemption that will keep you captivated.</p>
+                            <div class="card-meta">
+                                <span class="price">$10.99</span>
+                                <span class="rating">★★★★★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1440404653325-ab127d49abc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="card-content">
+                            <h3>Sci-Fi Epic</h3>
+                            <p>Journey to distant galaxies in this visually stunning science fiction masterpiece.</p>
+                            <div class="card-meta">
+                                <span class="price">$14.99</span>
+                                <span class="rating">★★★★☆</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Download Section -->
+    <section class="app-download">
+        <div class="container">
+            <div class="app-content">
+                <h2>Book on the Go with Our Mobile App</h2>
+                <p>Download our app for exclusive deals, easy booking, and personalized recommendations</p>
+                <div class="app-buttons">
+                    <a href="#" class="app-btn">
+                        <i class="fab fa-apple"></i>
+                        <div>Download on the<br><span style="font-weight: 700;">App Store</span></div>
+                    </a>
+                    <a href="#" class="app-btn">
+                        <i class="fab fa-google-play"></i>
+                        <div>Get it on<br><span style="font-weight: 700;">Google Play</span></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About BookIt</h3>
+                    <p>BookIt is your one-stop platform for all booking needs. From events to accommodations, we've got you covered.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="/event-list">Events</a></li>
+                        <li><a href="/movies">Movies</a></li>
+                        <li><a href="/hotel-list">Hotels</a></li>
+                        <li><a href="/books">Books</a></li>
+                        <li><a href="#">Restaurants</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter to get updates on latest offers</p>
+                    <div class="search-bar">
+                        <input type="email" placeholder="Your Email Address">
+                        <button>Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 BookIt. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+

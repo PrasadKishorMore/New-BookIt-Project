@@ -1,0 +1,90 @@
+<div class="movie-listing-container">
+  <!-- Header Section -->
+  <div class="top">
+    <p>Now Showing</p>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Filters Section -->
+    <div class="filters-section">
+      <div class="filter-group">
+        <label for="movie-location">Location</label>
+        <input type="text" id="movie-location" placeholder="City or venue" [(ngModel)]="locationFilter">
+      </div>
+
+      <div class="filter-group">
+        <label for="movie-date">Date</label>
+        <input type="date" id="movie-date" [(ngModel)]="dateFilter">
+      </div>
+
+      <div class="filter-group">
+        <label for="sort-by">Sort By</label>
+        <select id="sort-by" [(ngModel)]="sortBy">
+          <option value="recommended">Recommended</option>
+          <option value="date">Date</option>
+          <option value="priceLow">Price: Low to High</option>
+          <option value="priceHigh">Price: High to Low</option>
+        </select>
+      </div>
+
+      <button class="filter-btn" (click)="applyFilters()">Apply Filters</button>
+    </div>
+
+    <!-- Booking Card -->
+    <div class="booking-card" *ngIf="showBooking">
+      <div class="booking-header">
+        <h3>Booking Confirmation</h3>
+        <button class="close-btn" (click)="closeBooking()">&times;</button>
+
+      </div>
+
+      <div class="booking-content" *ngIf="selectedMovie">
+        <div class="booking-movie-info">
+          <img [src]="selectedMovie.photoUrl" alt="{{ selectedMovie.name }}">
+          <div class="movie-details">
+            <h4>{{ selectedMovie.name }}</h4>
+            <p class="location">{{ selectedMovie.city }}</p>
+            <p class="price">₹{{ selectedMovie.price }}</p>
+            <p class="date">{{ selectedMovie.date }}</p>
+            <div class="categories" *ngIf="selectedMovie.categories">
+              <span *ngFor="let cat of selectedMovie.categories">{{ cat }}</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="confirm-booking-btn" (click)="confirmBooking()">Confirm Booking</button>
+      </div>
+    </div>
+
+    <!-- Movies Grid -->
+    <div class="movies-grid">
+      <div class="movie-card" *ngFor="let m of filteredMovies">
+        <div class="card-image">
+          <img [src]="m.photoUrl" alt="{{ m.name }}">
+          <div class="movie-price">₹{{ m.price }}</div>
+          <div class="date-badge">{{ m.date }}</div>
+        </div>
+
+        <div class="card-content">
+          <h3 class="movie-name">{{ m.name }}</h3>
+          <p class="movie-location">{{ m.city }}</p>
+
+          <div class="movie-features" *ngIf="m.categories">
+            <span class="feature-tag" *ngFor="let category of m.categories">{{ category }}</span>
+          </div>
+
+          <button class="book-btn" (click)="openBooking(m)">Book Ticket</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Toast -->
+  <div class="booking-toast" *ngIf="showToast">
+    <div class="toast-content">
+      <i class="fas fa-check-circle"></i>
+      <span>Booking confirmed for {{ selectedMovie?.name }}!</span>
+    </div>
+  </div>
+</div>

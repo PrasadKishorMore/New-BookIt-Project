@@ -1,0 +1,92 @@
+<p>library-list works!</p>
+<div class="movie-listing-container">
+  <div class="top">
+    <p>Now Showing</p>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-section">
+    <div class="filter-group">
+      <label>Location</label>
+      <input type="text" [(ngModel)]="locationFilter" placeholder="City or venue"/>
+    </div>
+
+    <div class="filter-group">
+      <label>Date</label>
+      <input type="date" [(ngModel)]="dateFilter"/>
+    </div>
+
+    <div class="filter-group">
+      <label>Sort By</label>
+      <select [(ngModel)]="sortBy">
+        <option value="recommended">Recommended</option>
+        <option value="date">Date</option>
+        <option value="priceLow">Price: Low to High</option>
+        <option value="priceHigh">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Search</label>
+      <input type="text" [(ngModel)]="searchText" placeholder="Search by movie name"/>
+    </div>
+
+    <button class="filter-btn" (click)="applyFilters()">Apply Filters</button>
+  </div>
+
+  <!-- Movies Grid -->
+  <div class="movies-grid">
+    <div class="movie-card" *ngFor="let m of filteredMovies">
+      <div class="card-image">
+        <img [src]="m.photoUrl" alt="{{ m.name }}">
+        <div class="movie-price">₹{{ m.price }}</div>
+        <div class="date-badge">{{ m.date }}</div>
+      </div>
+
+      <div class="card-content">
+        <h3>{{ m.name }}</h3>
+        <p>{{ m.city }}</p>
+        <div *ngIf="m.categories">
+          <span class="feature-tag" *ngFor="let c of m.categories">{{ c }}</span>
+        </div>
+        <button class="book-btn" (click)="showBookingCard(m)">Book Ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Card -->
+  <div class="booking-card" *ngIf="showBooking">
+    <div class="booking-header">
+      <h3>Booking Confirmation</h3>
+      <button class="close-btn" (click)="closeBooking()">×</button>
+    </div>
+    <div class="booking-content" *ngIf="selectedMovie">
+      <img [src]="selectedMovie.photoUrl" alt="{{ selectedMovie.name }}">
+      <div>
+        <h4>{{ selectedMovie.name }}</h4>
+        <p>{{ selectedMovie.city }}</p>
+        <p>Price per ticket: ₹{{ selectedMovie.price }}</p>
+      </div>
+
+      <div class="booking-form">
+        <label>Date:</label>
+        <input type="date" [(ngModel)]="bookingData.date"/>
+        <label>Tickets:</label>
+        <select [(ngModel)]="bookingData.tickets">
+          <option *ngFor="let t of [1,2,3,4,5]" [value]="t">{{ t }}</option>
+        </select>
+      </div>
+
+      <div class="booking-summary">
+        <span>Total: ₹{{ getTotal() }}</span>
+      </div>
+
+      <button class="confirm-booking-btn" (click)="confirmBooking()">Confirm Booking</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="booking-toast" *ngIf="showToast">
+    Booking confirmed for {{ selectedMovie?.name }}!
+  </div>
+</div>

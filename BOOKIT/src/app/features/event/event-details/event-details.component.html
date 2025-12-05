@@ -1,0 +1,24 @@
+<div *ngIf="event" class="details-page">
+  <div class="details-card">
+    <h1>{{ event.title }}</h1>
+
+    <img [src]="event.imageUrl" alt="{{ event.title }}" />
+
+    <p><b>Date:</b> {{ event.date }}</p>
+    <p><b>Location:</b> {{ event.location }}</p>
+    <p>{{ event.description }}</p>
+
+    <button (click)="bookEvent(event)">🎟 Book Now</button>
+
+    <br /><br />
+
+    <a routerLink="/event-list">⬅ Back to Events</a>
+  </div>
+</div>
+
+<div *ngIf="!event" class="details-page">
+  <div class="details-card">
+    <p>❌ Event not found.</p>
+    <a routerLink="/event-list">⬅ Back to Events</a>
+  </div>
+</div>
